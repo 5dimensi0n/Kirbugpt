@@ -1,0 +1,40 @@
+import random
+import numpy as np
+np.random.seed
+
+class NeuNet:
+    def __init__(self):
+        self.weight = 2 * np.random.random((3, 1)) - 1
+
+    def tan(self, x):
+        return np.tanh(x)
+    def tanDerivative(self, a):
+        return 1.0 - a ** 2
+    def forward_propagation(self, inputs):
+        inputs = np.atleast_2d(inputs)
+        return self.tan(np.dot(inputs, self.weight))
+    def winter_Arc(self, train_inputs, train_outputs, train_iterations, learning_rate = 0.1, verbose = False):
+        m = train_inputs.shape[0]
+        for iteration in range(train_iterations):
+            output = self.forward_propagation(train_inputs)
+            error = train_outputs - output
+            delta = error * self.tanDerivative(output)
+            adjustments = np.dot(train_inputs.T, delta) / m
+            self.weight += learning_rate * adjustments
+
+            if verbose and (iteration % max(1, train_iterations // 10) == 0):
+                loss = np.mean(error ** 2)
+                print(f"Iteration {iteration: 6d} loss={loss: .6f}")
+
+if __name__ == "__main__":
+    nn = NeuNet()
+    print("initial weights:\n", nn.weight)
+
+    X = np.array([[0, 0, 1],
+                  [1, 1, 1],
+                  [1, 0, 1],
+                  [0, 1, 1]])
+    y = np.array([[0, 1, 1, 0]]).T
+    nn.winter_Arc(X, y, train_iterations=1000, learning_rate=0.1, verbose=True)
+    print("\nTrain weights:\n", nn.weight)
+    print("\nTest [1, 0, 0 ->]", nn.forward_propagation(np.array([1, 0, 0])))

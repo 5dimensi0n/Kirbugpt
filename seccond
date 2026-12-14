@@ -1,0 +1,31 @@
+import numpy as np
+import random
+import os
+import math
+import matplotlib.pyplot as plt
+lr = 1
+bias = 1
+weights1 = [random.random(),random.random(),random.random()]
+
+weights2 = [random.random(),random.random(),random.random()]
+outputs = np.array([])
+outputs2 = np.array([])
+def Perceptron(input1, input2, output, weights, array):
+    global outputs
+    for i in range (100):
+        outputP = input1*weights[0]+input2*weights[1]+bias*weights[2]
+        outputP = 1/(1 + np.exp(-outputP))
+        cost = output - outputP
+        weights[0] += cost*input1*lr
+        weights[1] += cost*input2*lr
+        weights[2] += cost*bias*lr
+        print(f"OutputP:{outputP}, Cost:{cost}")
+        array = np.append(array, outputP) 
+    return array
+
+
+x=int(input("X:"))
+y=int(input("Y:"))
+
+plt.plot(Perceptron(x, y, 1, weights1, outputs), Perceptron(x, y, 1, weights2, outputs2))
+plt.show()

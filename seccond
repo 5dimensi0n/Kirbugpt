@@ -12,7 +12,7 @@ outputs = np.array([])
 outputs2 = np.array([])
 def Perceptron(input1, input2, output, weights, array):
     global outputs
-    for i in range (100):
+    for i in range (50):
         outputP = input1*weights[0]+input2*weights[1]+bias*weights[2]
         outputP = 1/(1 + np.exp(-outputP))
         cost = output - outputP
@@ -24,8 +24,8 @@ def Perceptron(input1, input2, output, weights, array):
     return array
 
 
-x=int(input("X:"))
-y=int(input("Y:"))
+x=random.random()
+y=-random.random()
 
 plt.plot(Perceptron(x, y, 1, weights1, outputs), Perceptron(x, y, 1, weights2, outputs2))
 plt.show()

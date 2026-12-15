@@ -3,20 +3,53 @@ import random
 import pickle
 
 
-Josta = {'key': 1, 'Word': 'Mr Joestar', 'connections': [2]}
-yu = {'key': 2, 'Word': 'you', 'connections': [3]}
+Josta = {'key': 1, 'Word': 'Mr Joestar', 'connections': [2, 8]}
+yu = {'key': 2, 'Word': 'you', 'connections': [3]} 
 arr = {'key': 3, 'Word': 'are', 'connections': [4,5]}
-abso = {'key': 4, 'Word': 'Spectcular', 'connections': [6]}
-magnif = {'key': 5, 'Word': 'magnificent', 'connections': [6]}
+spec = {'key': 4, 'Word': 'Spectcular', 'connections': [6, 12, 13, 1]}
+magnif = {'key': 5, 'Word': 'magnificent', 'connections': [6, 12, 13, 1]}
 nya = {'key': 6, 'Word': 'meow', 'connections': [1]}
+
+he = {'key': 7, 'Word': 'he', 'connections': [8]}
+s = {'key': 8, 'Word': 'is', 'connections': [1, 9, 1, 11, 10, 4, 5]}
+standing = {'key': 9, 'Word': 'standing', 'connections': [10]}
+inn  = {'key': 10, 'Word': 'in', 'connections': [11, 6, 1, 2]}
+the = {'key': 11, 'Word': 'the', 'connections': [12, 4, 5, 13, 17]}
+morning= {'key': 12, 'Word': 'morning', 'connections': [13, 8, 15]}
+sun= {'key': 13, 'Word': 'sun', 'connections': [14, 8]}
+nd= {'key': 14, 'Word': 'and', 'connections': [15, 2, 9, 7, 1, 2]}
+couldnt= {'key': 15, 'Word': 'couldnt', 'connections': [16]}
+care = {'key': 16, 'Word': 'care', 'connections': [17]}
+less = {'key': 17, 'Word': 'less', 'connections': [18]}
+about = {'key': 18, 'Word': 'about', 'connections': [19]}
+it = {'key': 19, 'Word': 'it', 'connections': [6]}
+
+
 
 db = {}
 db['1'] = Josta
 db['2'] = yu
 db['3'] = arr
-db['4'] = abso
+db['4'] = spec
 db['5'] = magnif
 db['6'] = nya
+db['7'] = he
+db['8'] = s
+db['9'] = standing
+db['10'] = inn
+db['11'] = the
+db['12'] = morning
+db['13'] = sun
+db['14'] = nd
+db['15'] = couldnt
+db['16'] = care
+db['17'] = less
+db['18'] = about
+db['19'] = it
+
+with open('examplePickle', 'ab') as dbfile:
+    pickle.dump(db, dbfile)
+
 
 def get_entry_by_word(database, target_word):
     for key, entry in database.items():
@@ -27,7 +60,7 @@ def get_entry_by_word(database, target_word):
 with open('examplePickle', 'rb') as dbfile:
     current_word = 'Mr Joestar'
     totalwords=[current_word]
-    steps = 4
+    steps = random.randint(1,15)
 
     for _ in range(steps):
         _, entry = get_entry_by_word(db, current_word)

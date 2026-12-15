@@ -1,0 +1,40 @@
+
+import random
+import pickle
+
+
+Josta = {'key': 1, 'Word': 'Mr Joestar', 'connections': [2]}
+yu = {'key': 2, 'Word': 'you', 'connections': [3]}
+arr = {'key': 3, 'Word': 'are', 'connections': [4,5]}
+abso = {'key': 4, 'Word': 'Spectcular', 'connections': [6]}
+magnif = {'key': 5, 'Word': 'magnificent', 'connections': [6]}
+nya = {'key': 6, 'Word': 'meow', 'connections': [1]}
+
+db = {}
+db['1'] = Josta
+db['2'] = yu
+db['3'] = arr
+db['4'] = abso
+db['5'] = magnif
+db['6'] = nya
+
+def get_entry_by_word(database, target_word):
+    for key, entry in database.items():
+        if entry['Word'] == target_word:
+            return key, entry
+    return None, None
+
+with open('examplePickle', 'rb') as dbfile:
+    current_word = 'Mr Joestar'
+    totalwords=[current_word]
+    steps = 4
+
+    for _ in range(steps):
+        _, entry = get_entry_by_word(db, current_word)
+        if not entry or not entry['connections']:
+            break
+        next_id = str(random.choice(entry['connections']))
+        next_word = db[next_id]['Word']
+        totalwords.append(next_word)
+        current_word = next_word
+    print(totalwords)

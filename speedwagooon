@@ -1,6 +1,8 @@
 
 import random
 import pickle
+import tkinter as tk
+from tkinter import PhotoImage
 
 
 Josta = {'key': 1, 'Word': 'Mr Joestar', 'connections': [2, 8]}
@@ -13,7 +15,7 @@ nya = {'key': 6, 'Word': 'meow', 'connections': [1]}
 he = {'key': 7, 'Word': 'he', 'connections': [8]}
 s = {'key': 8, 'Word': 'is', 'connections': [1, 9, 1, 11, 10, 4, 5]}
 standing = {'key': 9, 'Word': 'standing', 'connections': [10]}
-inn  = {'key': 10, 'Word': 'in', 'connections': [11, 6, 1, 2]}
+inn  = {'key': 10, 'Word': 'in', 'connections': [11, 1, 2]}
 the = {'key': 11, 'Word': 'the', 'connections': [12, 4, 5, 13, 17]}
 morning= {'key': 12, 'Word': 'morning', 'connections': [13, 8, 15]}
 sun= {'key': 13, 'Word': 'sun', 'connections': [14, 8]}
@@ -56,8 +58,8 @@ def get_entry_by_word(database, target_word):
         if entry['Word'] == target_word:
             return key, entry
     return None, None
-
-with open('examplePickle', 'rb') as dbfile:
+def say_hello():
+  with open('examplePickle', 'rb') as dbfile:
     current_word = 'Mr Joestar'
     totalwords=[current_word]
     steps = random.randint(1,15)
@@ -71,3 +73,28 @@ with open('examplePickle', 'rb') as dbfile:
         totalwords.append(next_word)
         current_word = next_word
     print(totalwords)
+  l.config(text=totalwords)
+window = tk.Tk()
+window.configure(background='white')
+
+
+window.title("SPEEDGPT")
+
+
+button = tk.Button(window, text="generate",
+                   command=say_hello)
+button.pack()
+
+
+T = tk.Text(window, height = 5, width = 52)
+
+l = tk.Label(window)
+l.config(font =("Courier", 14))
+
+image = PhotoImage(file="speedwagon.png")
+
+image_label = tk.Label(window, image=image)
+image_label.pack()
+
+l.pack()
+window.mainloop()
